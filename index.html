@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kartar Tours and Travels</title>
+    <meta name="description" content="Kartar Tours and Travel, is one of the best budget class Travel agency of Jamshedpur, Jharkhand, Established in the year 2014. The Director of the travel agency is Mr. Yogeshwar Krishna, alumni of IITTM, Gwalior, one of the best Premier Institute for the education of Travel and Tourism">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background-color: #fefefe;
+        }
+
+        /* Design System Colors */
+        :root {
+            --primary: #e67e22;
+            --secondary: #3498db;
+            --accent: #f39c12;
+            --background: #fefefe;
+            --text: #2c3e50;
+            --muted: #7f8c8d;
+            --border: #ecf0f1;
+            --white: #ffffff;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(230, 126, 34, 0.8), rgba(52, 152, 219, 0.8)),
+                        url('./beach.jpeg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--white);
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, var(--accent), var(--primary));
+            color: white;
+        }
+
+        /* Sections */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Us */
+        .about {
+            background: #f8f9fa;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(230, 126, 34, 0.3);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .director-info {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .director-info h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .services-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .services-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        .services-list li:before {
+            content: "✈️";
+            margin-right: 0.5rem;
+        }
+
+        /* Packages */
+        .packages {
+            background: #f8f9fa;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .package-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(230, 126, 34, 0.2);
+        }
+
+        .package-header {
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .package-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .package-price {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .package-duration {
+            opacity: 0.9;
+        }
+
+        .package-content {
+            padding: 2rem;
+        }
+
+        .package-description {
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .package-highlights {
+            margin-bottom: 2rem;
+        }
+
+        .package-highlights h4 {
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .package-highlights ul {
+            list-style: none;
+        }
+
+        .package-highlights li {
+            padding: 0.25rem 0;
+            color: var(--muted);
+        }
+
+        .package-highlights li:before {
+            content: "⭐";
+            margin-right: 0.5rem;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-right: 1rem;
+            width: 30px;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            color: var(--muted);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: var(--text);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .footer .logo {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Success message */
+        .success-message {
+            background: #27ae60;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo-container">
+                <img src="./logo.jpeg" alt="Kartar Tours and Travels Logo" class="logo-img">
+                <div class="logo">Kartar Tours and Travels</div>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About Us</a></li>
+                    <li><a href="#packages" class="nav-link">Packages</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Discover Incredible India</h1>
+            <p>Embark on unforgettable journeys through the land of diverse cultures, ancient heritage, and breathtaking landscapes with Kartar Tours and Travels</p>
+            <a href="#packages" class="btn">Explore Our Packages</a>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="section about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Us</h2>
+                <p>Your trusted travel partner since 2014, creating memorable experiences across India</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3 style="color: var(--primary); margin-bottom: 2rem; font-size: 2rem;">Kartar Tours and Travel</h3>
+                    <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">Kartar Tours and Travel is one of the best budget class Travel agency of <strong>Jamshedpur, Jharkhand</strong>, established in the year <strong>2014</strong>.</p>
+                    
+                    <p style="margin-bottom: 1.5rem;">We specialize in customized tour packages and ready-made packages for both outbound and domestic travel, with particular expertise in <strong>Pilgrimage tour packages of India</strong>.</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat-card">
+                            <div class="stat-number">2014</div>
+                            <div>Established</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">15+</div>
+                            <div>Years Experience</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="director-info">
+                    <h3>Our Director</h3>
+                    <p style="margin-bottom: 1rem;"><strong>Mr. Yogeshwar Krishna</strong></p>
+                    <p style="margin-bottom: 1.5rem; color: var(--muted);">Alumni of <strong>IITTM, Gwalior</strong> - one of the best premier institutes for the education of Travel and Tourism, having almost <strong>15 years of experience</strong> in the travel industry.</p>
+                    
+                    <h4 style="color: var(--primary); margin-bottom: 1rem;">Our Services</h4>
+                    <ul class="services-list">
+                        <li>Customized Tour Packages</li>
+                        <li>Ready-made Packages (Outbound & Domestic)</li>
+                        <li>Pilgrimage Tour Packages</li>
+                        <li>Flight Tickets Booking</li>
+                        <li>Hotel Booking Services</li>
+                        <li>Car Rental Services in Jharkhand</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="section packages">
+        <div class="container">
+            <div class="section-title">
+                <h2>Travel Packages</h2>
+                <p>Choose from our carefully curated tour packages designed to showcase the best of India</p>
+            </div>
+            
+            <div class="packages-grid">
+                <!-- Golden Triangle Tour -->
+                <div class="package-card">
+                    <div class="package-header">
+                        <div class="package-title">Golden Triangle Tour</div>
+                        <div class="package-price">₹25,000</div>
+                        <div class="package-duration">7 Days / 6 Nights</div>
+                    </div>
+                    <div class="package-content">
+                        <p class="package-description">Experience Delhi, Agra, and Jaipur in this classic 7-day journey through India's most iconic destinations.</p>
+                        <div class="package-highlights">
+                            <h4>Highlights:</h4>
+                            <ul>
+                                <li>Taj Mahal</li>
+                                <li>Red Fort</li>
+                                <li>Amber Palace</li>
+                                <li>City Palace</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-secondary" onclick="openBookingModal('Golden Triangle Tour')">Learn More & Book</button>
+                    </div>
+                </div>
+
+                <!-- Kerala Backwaters -->
+                <div class="package-card">
+                    <div class="package-header">
+                        <div class="package-title">Kerala Backwaters</div>
+                        <div class="package-price">₹18,000</div>
+                        <div class="package-duration">5 Days / 4 Nights</div>
+                    </div>
+                    <div class="package-content">
+                        <p class="package-description">Relax in the serene backwaters of Kerala with houseboat stays and Ayurvedic treatments.</p>
+                        <div class="package-highlights">
+                            <h4>Highlights:</h4>
+                            <ul>
+                                <li>Houseboat Stay</li>
+                                <li>Ayurveda Spa</li>
+                                <li>Tea Gardens</li>
+                                <li>Wildlife Safari</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-secondary" onclick="openBookingModal('Kerala Backwaters')">Learn More & Book</button>
+                    </div>
+                </div>
+
+                <!-- Rajasthan Royal Experience -->
+                <div class="package-card">
+                    <div class="package-header">
+                        <div class="package-title">Rajasthan Royal Experience</div>
+                        <div class="package-price">₹45,000</div>
+                        <div class="package-duration">10 Days / 9 Nights</div>
+                    </div>
+                    <div class="package-content">
+                        <p class="package-description">Live like royalty in Rajasthan's magnificent palaces and explore desert landscapes.</p>
+                        <div class="package-highlights">
+                            <h4>Highlights:</h4>
+                            <ul>
+                                <li>Palace Hotels</li>
+                                <li>Camel Safari</li>
+                                <li>Folk Performances</li>
+                                <li>Desert Camping</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-secondary" onclick="openBookingModal('Rajasthan Royal Experience')">Learn More & Book</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Ready to plan your dream trip to India? Get in touch with our travel experts</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Contact Information -->
+                <div class="contact-info">
+                    <h3 style="margin-bottom: 2rem; color: var(--text);">Get In Touch</h3>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Address</strong><br>
+                            HN- 55, Old Subash Colony, Dimna Road, Mango, Jamshedpur, Jharkhand
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Phone</strong><br>
+                            +91 8294446637
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email</strong><br>
+                            kartartoursandtravel@gmail.com
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem; padding: 1.5rem; background: linear-gradient(45deg, var(--accent), var(--primary)); color: white; border-radius: 10px;">
+                        <h4 style="margin-bottom: 1rem;">Why Choose Us?</h4>
+                        <ul style="list-style: none;">
+                            <li style="margin-bottom: 0.5rem;"><i class="fas fa-star"></i> 15+ Years of Experience</li>
+                            <li style="margin-bottom: 0.5rem;"><i class="fas fa-users"></i> Budget-Friendly Packages</li>
+                            <li><i class="fas fa-camera"></i> Expert Local Guides</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form">
+                    <h3 style="margin-bottom: 2rem; color: var(--text);">Send Us Your Query</h3>
+                    <div class="success-message" id="contactSuccess">Thank you! Your message has been sent successfully.</div>
+                    
+                    <form id="contactForm" action="https://formspree.io/f/xpwjvoaq" method="POST">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="details">Trip Details or Query</label>
+                            <textarea id="details" name="details" rows="5" placeholder="Tell us about your travel plans, questions, or any specific requirements..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Query</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="logo">Kartar Tours and Travels</div>
+            <p style="margin-bottom: 1rem; opacity: 0.8;">Creating unforgettable travel experiences across incredible India since 2014</p>
+            <p style="opacity: 0.6; font-size: 0.9rem;">© 2024 Kartar Tours and Travels. All rights reserved.</p>
+        </div>
+  <!-- Admin login link -->
+        <p style="margin-top: 1rem;">
+            <a href="http://localhost:8080/test/admin_login.php" target="_blank" style="color: var(--primary); text-decoration: underline;">Admin Login</a>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="modalTitle">Book Package</h3>
+            <div class="success-message" id="bookingSuccess">Thank you! Your booking request has been sent successfully.</div>
+            
+  <form id="bookingForm" action="http://localhost:8080/test/save_booking.php" method="POST">
+
+
+                <input type="hidden" id="packageName" name="package">
+                
+                <div class="form-group">
+                    <label for="bookingName">Full Name</label>
+                    <input type="text" id="bookingName" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bookingEmail">Email</label>
+                    <input type="email" id="bookingEmail" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="checkIn">Check-in Date</label>
+                        <input type="date" id="checkIn" name="checkIn" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkOut">Check-out Date</label>
+                        <input type="date" id="checkOut" name="checkOut" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="hotel">Hotel Preference</label>
+                    <select id="hotel" name="hotel" required>
+                        <option value="">Select hotel rating</option>
+                        <option value="5star">5 Star Hotel</option>
+                        <option value="4star">4 Star Hotel</option>
+                        <option value="3star">3 Star Hotel</option>
+                        <option value="2star">2 Star Hotel</option>
+                        <option value="1star">1 Star Hotel</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="requirements">Specific Requirements</label>
+                    <textarea id="requirements" name="requirements" rows="4" placeholder="Any special requests or additional details..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Booking Request</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+
+            // Smooth scrolling
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    
+                    if (targetSection) {
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Update active nav link on scroll
+            window.addEventListener('scroll', function() {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100;
+                    if (scrollY >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Modal functionality
+        const modal = document.getElementById('bookingModal');
+        const span = document.getElementsByClassName('close')[0];
+
+        function openBookingModal(packageName) {
+            document.getElementById('modalTitle').textContent = `Book ${packageName}`;
+            document.getElementById('packageName').value = packageName;
+            modal.style.display = 'block';
+        }
+
+        span.onclick = function() {
+            modal.style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Form submissions with Formspree integration
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            // Let Formspree handle the submission
+            const successMsg = document.getElementById('contactSuccess');
+            
+            // Show success message after a brief delay
+            setTimeout(() => {
+                successMsg.style.display = 'block';
+                this.reset();
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successMsg.style.display = 'none';
+                }, 5000);
+            }, 1000);
+        });
+
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            // Let Formspree handle the submission
+            const successMsg = document.getElementById('bookingSuccess');
+            
+            // Show success message after a brief delay
+            setTimeout(() => {
+                successMsg.style.display = 'block';
+                this.reset();
+                
+                // Close modal after 3 seconds
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                    successMsg.style.display = 'none';
+                }, 3000);
+            }, 1000);
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-on-scroll');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.package-card, .contact-info, .contact-form, .about-text, .director-info').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
